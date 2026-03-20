@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local secrets
+.env
+.env.*
+
+# SA2GFM data root: keep directory layout, do not commit tensors/checkpoints
+data/ori/*.pt
+data/communities/*.pt
+data/few_shot/**/*.pt
+data/save_model/*.pt
