@@ -25,8 +25,6 @@ Graph foundation models (GFMs) must generalize across domains while remaining st
 - [Expert–target pairing](#experttarget-pairing)
 - [Module reference](#module-reference)
 - [Attacks and `downstream`](#attacks-and-downstream)
-- [Citation](#citation)
-- [Acknowledgments](#acknowledgments)
 
 ---
 
@@ -253,31 +251,3 @@ cd ..
 | `random` (structure) | `attacked_data_random/{ds}_structure_p{ratio}.pt` |
 
 Please cite **Nettack**, **DeepRobust**, and the versions you install, per their licenses.
-
----
-
-## Citation
-
-If you use this code, please cite the paper (update metadata after public release):
-
-```bibtex
-@inproceedings{sa2gfm2025,
-  title     = {SA$^2$GFM: Enhancing Robust Graph Foundation Models with Structure-Aware Semantic Augmentation},
-  author    = {TODO},
-  booktitle = {TODO},
-  year      = {2025},
-  url       = {https://github.com/TODO/SA2GFM}
-}
-```
-
----
-
-## Acknowledgments
-
-This repository builds on the **PyTorch** / **PyG** ecosystem, **Hugging Face Transformers**, **NetworkX**, and attack implementations such as **Nettack** and **DeepRobust**. See third-party notices and licenses in the respective packages.
-
----
-
-## Legacy layouts
-
-Some full repositories also contain older trees at the parent level (e.g. `pretrain_eso/`, `down_all_sparse_multi/`). **Prefer the modules in this directory** (`community_detection`, `node_feature_enhance`, `few_shot_gen`, `pretrain`, `downstream`, `attack_data_gen`) for reproduction. A dataset inventory may appear as **`DATASETS.md`** at the repo root when provided.
