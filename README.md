@@ -119,7 +119,7 @@ Every **source** graph that should appear under `save_model/` must carry enhance
 
 ### Few-shot split count
 
-Produce at least as many splits as **`downstream --num-splits`** (default **200** for non-arxiv, **3000** for arxiv). The batch script `few_shot_gen/scripts/run_all_default.sh` uses **800** splits × (1, 5)-shot, which is typically sufficient.
+**All datasets use the same count:** generate **20** splits per dataset and shot setting (`split_0.pt` … `split_19.pt`). **`downstream --num-splits`** defaults to **20** when set to `-1`. `few_shot_gen/scripts/run_all_default.sh` calls `run_generate.sh` with **`--n-splits 20`** for each dataset × (1-shot, 5-shot). Increase `--n-splits` / `--num-splits` only if you intentionally need more runs.
 
 ---
 
@@ -133,7 +133,7 @@ Produce at least as many splits as **`downstream --num-splits`** (default **200*
 | 4 | `pretrain/` | One expert per **source** graph → `save_model/{source}.pt` |
 | 5 | `downstream/` | MoE on **target**: train `--epochs` per split, **one** test eval per split, aggregate **mean / std** |
 
-**Downstream protocol** (see `downstream/`): for each few-shot split, optimize on training nodes only; evaluate once on the fixed test band (last 1000 nodes); report mean / std / min / max over splits. Default `--epochs 1`; `--num-splits -1` selects 200 (or 3000 for arxiv). **Transductive** setting should be stated explicitly in the paper.
+**Downstream protocol** (see `downstream/`): for each few-shot split, optimize on training nodes only; evaluate once on the fixed test band (last 1000 nodes); report mean / std / min / max over splits. Default `--epochs 1`; **`--num-splits -1` → 20** splits for every dataset (including arxiv). **Transductive** setting should be stated explicitly in the paper.
 
 ---
 
@@ -187,10 +187,12 @@ cd ..
 
 ### `few_shot_gen/`
 
+Default **`--n-splits`** in `pipeline/01_generate_splits.py` is **20**; `run_all_default.sh` uses **20** for every dataset.
+
 ```bash
 cd few_shot_gen && pip install -r requirements.txt
 export SA2GFM_DATA_ROOT=/path/to/data
-bash scripts/run_generate.sh cora 5 --n-splits 800
+bash scripts/run_generate.sh cora 5 --n-splits 20
 bash scripts/run_all_default.sh
 cd ..
 ```
@@ -216,7 +218,7 @@ cd ..
 cd downstream && pip install -r requirements.txt
 export SA2GFM_DATA_ROOT=/path/to/data
 bash scripts/run_downstream.sh --dataset cora --shot_num 1 --gpu 0
-bash scripts/run_downstream.sh --dataset cora --shot_num 1 --epochs 50 --num-splits 10 --no-swanlab
+bash scripts/run_downstream.sh --dataset cora --shot_num 1 --epochs 50 --no-swanlab
 bash scripts/run_downstream.sh --dataset cora --shot_num 1 --attack_type random --random_attack_type feature --attack_ratio 0.1
 cd ..
 ```

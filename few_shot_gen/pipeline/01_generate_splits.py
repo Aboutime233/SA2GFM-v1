@@ -76,7 +76,7 @@ def parse_args():
     p = argparse.ArgumentParser(description="Generate few-shot splits under data/few_shot/")
     p.add_argument("--dataset", type=str, required=True)
     p.add_argument("--k-shot", type=int, dest="k_shot", choices=[1, 5], required=True)
-    p.add_argument("--n-splits", type=int, default=200, help="Number of split_*.pt files (>= downstream num_split)")
+    p.add_argument("--n-splits", type=int, default=20, help="Number of split_*.pt files (>= downstream --num-splits)")
     p.add_argument("--n-way", type=int, default=0, help="0 = all classes; else first n-way labels only")
     p.add_argument("--test-reserve", type=int, default=1000, help="Exclude last N nodes from few-shot pool (test band)")
     p.add_argument("--seed", type=int, default=39)

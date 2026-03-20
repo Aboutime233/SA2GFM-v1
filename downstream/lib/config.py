@@ -118,7 +118,7 @@ def get_args():
         "--num-splits",
         type=int,
         default=-1,
-        help="Number of few-shot splits to run (-1: 200, or 3000 if dataset is arxiv)",
+        help="Number of few-shot splits to run (-1: 20 for all datasets)",
     )
     parser.add_argument("--no-swanlab", action="store_true")
     args = parser.parse_args()
@@ -158,5 +158,5 @@ def get_args():
     args.num_nodes, args.num_classes = _num_nodes_and_classes(args.data_path)
 
     if args.num_splits < 0:
-        args.num_splits = 3000 if ds == "arxiv" else 200
+        args.num_splits = 20
     return args
